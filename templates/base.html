@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or 'IT Helpdesk Portal' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="nav">
+    <div class="brand">IT Helpdesk Portal</div>
+    <div class="links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('submit_ticket') }}">Submit Ticket</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('knowledge_base') }}">Knowledge Base</a>
+        <a href="{{ url_for('diagnostics') }}">Diagnostics</a>
+    </div>
+</nav>
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="footer">Built for IT support, ticket triage, troubleshooting documentation and junior technician portfolio use.</footer>
+</body>
+</html>

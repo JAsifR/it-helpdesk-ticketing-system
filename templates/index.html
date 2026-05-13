@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Internal Service Desk Simulation</p>
+        <h1>Smart IT Helpdesk Ticketing System</h1>
+        <p class="lead">A full-stack support portal for logging, triaging and resolving technical issues across a simulated small-business IT environment.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('submit_ticket') }}">Submit a Ticket</a>
+            <a class="button secondary" href="{{ url_for('dashboard') }}">View Admin Dashboard</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>What it demonstrates</h3>
+        <ul>
+            <li>Ticket lifecycle management</li>
+            <li>Priority and category triage</li>
+            <li>First-line troubleshooting runbooks</li>
+            <li>Resolution notes and status tracking</li>
+            <li>Python, Flask, SQLite and web development</li>
+        </ul>
+    </div>
+</section>
+<section class="grid three">
+    <div class="card"><h3>User Portal</h3><p>Employees submit support requests with device details and issue descriptions.</p></div>
+    <div class="card"><h3>Auto Triage</h3><p>Rule-based AI-style logic detects ticket category and urgency from issue keywords.</p></div>
+    <div class="card"><h3>Technician Dashboard</h3><p>IT staff track open, in-progress and resolved tickets with support notes.</p></div>
+</section>
+{% endblock %}

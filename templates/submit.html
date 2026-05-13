@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <p class="eyebrow">Employee Support Request</p>
+    <h1>Submit an IT Ticket</h1>
+    <p>Describe the issue clearly. The system will automatically suggest a category and priority.</p>
+</div>
+<form class="form-card" method="POST">
+    <label>Name*<input name="name" required placeholder="e.g. Jahid Asif"></label>
+    <label>Email*<input type="email" name="email" required placeholder="user@example.com"></label>
+    <label>Device / Asset ID<input name="device" placeholder="e.g. LON-LAP-021"></label>
+    <label>Issue Title*<input name="title" required placeholder="e.g. Outlook keeps asking for my password"></label>
+    <label>Description*<textarea name="description" required rows="6" placeholder="Explain what happened, when it started, and any error messages."></textarea></label>
+    <button class="button" type="submit">Create Ticket</button>
+</form>
+{% endblock %}

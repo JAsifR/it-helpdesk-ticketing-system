@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <p class="eyebrow">Support Script Pack</p>
+    <h1>Diagnostics</h1>
+    <p>This project includes PowerShell-style diagnostic scripts that can be used in a Windows support homelab.</p>
+</div>
+<div class="card">
+<pre><code>cd scripts
+powershell -ExecutionPolicy Bypass -File .\windows_diagnostics.ps1</code></pre>
+<p>The script checks IP configuration, DNS resolution, gateway connectivity, disk space and running processes. Output can be attached to support tickets as technician evidence.</p>
+</div>
+{% endblock %}

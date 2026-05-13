@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <p class="eyebrow">First-Line Support Runbooks</p>
+    <h1>Knowledge Base</h1>
+    <p>Reusable troubleshooting steps for common service desk categories.</p>
+</div>
+<section class="grid two">
+{% for category, steps in runbooks.items() %}
+    <div class="card">
+        <h2>{{ category }}</h2>
+        <ol>
+        {% for step in steps %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+    </div>
+{% endfor %}
+</section>
+{% endblock %}

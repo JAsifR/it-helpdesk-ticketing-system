@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="ticket-layout">
+    <section class="card large">
+        <p class="eyebrow">Ticket #{{ ticket.id }}</p>
+        <h1>{{ ticket.title }}</h1>
+        <p>{{ ticket.description }}</p>
+        <div class="meta-grid">
+            <div><span>User</span><strong>{{ ticket.name }}</strong></div>
+            <div><span>Email</span><strong>{{ ticket.email }}</strong></div>
+            <div><span>Device</span><strong>{{ ticket.device or 'Not provided' }}</strong></div>
+            <div><span>Category</span><strong>{{ ticket.category }}</strong></div>
+            <div><span>Priority</span><strong>{{ ticket.priority }}</strong></div>
+            <div><span>Status</span><strong>{{ ticket.status }}</strong></div>
+        </div>
+    </section>
+    <section class="card">
+        <h2>Update Ticket</h2>
+        <form method="POST" action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+            <label>Status
+                <select name="status">
+                    {% for status in ['Open', 'In Progress', 'Resolved'] %}
+                    <option value="{{ status }}" {% if ticket.status == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Technician Note<textarea name="note" rows="5" placeholder="Record troubleshooting steps or resolution notes."></textarea></label>
+            <button class="button" type="submit">Save Update</button>
+        </form>
+    </section>
+</div>
+<section class="card notes">
+    <h2>Ticket Notes</h2>
+    {% for note in notes %}
+    <div class="note"><strong>{{ note.author }}</strong><span>{{ note.created_at }}</span><p>{{ note.note }}</p></div>
+    {% endfor %}
+</section>
+{% endblock %}
